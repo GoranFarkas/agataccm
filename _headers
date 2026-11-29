@@ -1,0 +1,17 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/*.html
+  Cache-Control: no-cache
+/etapas/datos/*
+  Cache-Control: no-cache
+/etapas/js/esri-llave.js
+  Cache-Control: no-cache
+/*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.woff2
+  Cache-Control: public, max-age=2592000

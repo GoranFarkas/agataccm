@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Foto satelital · Recorrido 3D Ciudad Central</title>
+<link rel="icon" type="image/svg+xml" href="../img/ideya/favicon.svg">
+<link rel="stylesheet" href="../fuentes/ideya.css">
+<style>body{margin:0;min-height:100svh;display:grid;place-content:center;background:#f2f3ee;color:#14332a;font:400 16px/24px Inter,system-ui,sans-serif;padding:24px;box-sizing:border-box}main{max-width:520px;background:#fff;border-radius:10px;padding:32px;box-shadow:0 16px 40px #14332a1f;display:grid;gap:16px}h1{margin:0;font:700 28px/36px Bricolage Grotesque,Inter,sans-serif;letter-spacing:-.028em;color:#14332a}p{margin:0}label{font-weight:600}input{font:inherit;padding:12px;border-radius:8px;border:1px solid #DDE0D6;width:100%;box-sizing:border-box}button,a.b{font:inherit;font-weight:600;padding:12px 16px;border-radius:8px;border:0;background:#14332a;color:#fff;cursor:pointer;text-align:center;text-decoration:none}button:disabled{opacity:.6;cursor:default}.sec{background:#fff;color:#14332a;border:1px solid #DDE0D6}.nota{background:#f2f3ee;border-radius:8px;padding:12px 16px}summary{cursor:pointer;font-weight:600;padding:12px 0}.caja{display:grid;gap:12px;padding-top:4px}small{color:#5a6b62;font-size:14px;line-height:20px}[hidden]{display:none!important}@media(max-width:480px){body{padding:16px}main{padding:24px 20px}}</style>
+</head>
+<body>
+<main>
+  <img src="../img/ideya/logo-sobre-fondo.svg" alt="Ideyá" width="120" height="38">
+  <h1>Foto satelital del recorrido</h1>
+  <p id="fija"></p>
+  <div id="propia" class="nota" hidden>
+    <p>Este navegador tiene su propia llave guardada y usa esa en lugar de la fija. Quítala para probar la fija.</p>
+  </div>
+  <button id="q" class="sec" type="button" hidden>Quitar la llave de este navegador</button>
+  <button id="r" class="sec" type="button" hidden>Revisar la llave con Esri</button>
+  <p id="e" role="status" hidden></p>
+  <a class="b" href="ccm-3d.html">Abrir el recorrido</a>
+  <details id="solo">
+    <summary>Usar una llave solo en este navegador</summary>
+    <div class="caja">
+      <small>Es para hacer pruebas: se guarda solo en este navegador y no deja fija la foto en los demás.</small>
+      <label for="k">Llave de Esri</label>
+      <input id="k" type="password" autocomplete="off" spellcheck="false" placeholder="Pega tu llave aquí">
+      <button id="g" class="sec" type="button">Guardar solo aquí y abrir el recorrido</button>
+    </div>
+  </details>
+</main>
+<script>var LLAVE_ROTA=!1;addEventListener("error",function(){LLAVE_ROTA=!0});</script>
+<script src="js/esri-llave.js"></script>
+<script>const $=e=>document.getElementById(e),propia=()=>{try{return(localStorage.getItem("otho-esri")||"").trim()}catch{return""}},fija=String(window.OTHO_ESRI_TOKEN||"").trim(),vence=String(window.OTHO_ESRI_VENCE||""),dias=vence?Math.ceil((new Date(vence+"T23:59:59")-Date.now())/864e5):null,fecha=vence?new Date(vence+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}):"",COMO="En la carpeta ccm-3d, haz doble clic en «Poner la llave de Esri»",decir=e=>{$("e").textContent=e,$("e").hidden=!e};function pintar(){$("fija").textContent=LLAVE_ROTA?"El archivo de la llave fija tiene un error. "+COMO+" y vuelve a guardarla.":fija?dias!==null&&dias<=0?"La llave fija venció el "+fecha+". Crea otra en Esri. "+COMO+" y pégala ahí.":"El recorrido ya tiene su llave fija."+(fecha?" Vence el "+fecha+".":"")+(dias!==null&&dias<=30?" Ya conviene renovarla.":""):"Todavía no hay una llave fija. "+COMO+" y pega ahí tu llave nueva. Así la foto saldrá sola en cualquier navegador de esta compu.";const e=!!propia();$("propia").hidden=!e||!fija,$("q").hidden=!e,$("r").hidden=!e&&!fija}pintar(),$("r").onclick=async()=>{const e=propia(),o=e||fija,r=e?"la llave de este navegador":"la llave fija";$("r").disabled=!0,decir("Revisando con Esri…");let n="Esri no respondió, así que no pude revisarla. Revisa tu internet y vuelve a intentar.";try{const a=await fetch("https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/imagery?token="+encodeURIComponent(o),{cache:"no-store"}),t=await a.json().catch(()=>({})),l=t.error?+t.error.code:0;a.ok&&t.version&&t.sources?n="Bien: Esri aceptó "+r+" desde "+location.origin+".":([401,403].includes(a.status)||[401,403,498,499].includes(l))&&(n=!e&&dias!==null&&dias<=0?"Esri ya no acepta la llave fija porque venció el "+fecha+".":"Esri no aceptó "+r+". Puede estar incompleta, vencida, sin el permiso de mapas base o no permitida para "+location.origin+".")}catch{}decir(n),$("r").disabled=!1},$("q").onclick=()=>{try{localStorage.removeItem("otho-esri")}catch{}pintar(),decir(propia()?"No se pudo quitar la llave de este navegador.":fija?"Listo: este navegador ya usa la llave fija.":"Listo: se quitó la llave de este navegador. Mientras no haya una fija, no saldrá la foto.")},$("g").onclick=()=>{const e=$("k").value.trim();if(!e){decir("Primero pega la llave.");return}try{localStorage.setItem("otho-esri",e)}catch{decir("Este navegador no dejó guardar la llave.");return}location.href="ccm-3d.html"};</script>
+</body>
+</html>

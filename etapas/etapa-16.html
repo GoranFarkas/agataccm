@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es-MX" data-etapa="16" data-marca="Ciudad Central" data-marca-larga="Ciudad Central Mérida · Ideyá">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Etapa 6 · Privada 2 (Bugambilia) en 3D · Ciudad Central Mérida</title>
+<meta name="description" content="Recorre Etapa 6 · Privada 2 (Bugambilia) en 3D: lotes con su disponibilidad del CRM de Grupo ORVE, calles y árboles con el sol, la luna y el cielo reales de Mérida. Toca un lote para ver su ficha.">
+<meta name="theme-color" content="#14332A">
+<link rel="icon" type="image/svg+xml" href="../img/ideya/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/ideya/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/ideya/favicon-180.png">
+<link rel="preload" as="image" href="../img/ideya/logo-sobre-tinta.svg">
+<link rel="preload" as="font" type="font/woff2" href="../fuentes/inter-600.woff2" crossorigin>
+<link rel="stylesheet" href="../fuentes/ideya.css">
+<link rel="stylesheet" href="css/etapa.css?v=mx1djahv">
+<link rel="stylesheet" href="css/ccm.css?v=mx1djahv">
+<link rel="stylesheet" href="css/ccm-cotizador.css?v=mx1djahv">
+</head>
+<body>
+<canvas id="gl" aria-label="Maqueta 3D de Etapa 6 · Privada 2 (Bugambilia)"></canvas>
+
+<div id="cargando" role="status"><img src="../img/ideya/logo-sobre-tinta.svg" alt="Ideyá" width="300" height="95"><p class="carga-desc">Estudio de programación e IA</p><p class="carga-que">Preparando Etapa 6 · Privada 2 (Bugambilia)…</p><div class="carga-barra" aria-hidden="true"><i id="carga-pct"></i></div><p class="carga-nota" id="carga-nota">La primera vez puede tardar unos segundos. Las siguientes abre más rápido.</p></div>
+
+<header class="marca">
+  <a href="ccm-3d.html" aria-label="Todo Ciudad Central"><img src="../img/ideya/logo-sobre-fondo.svg" alt="Ideyá" width="88" height="28"></a>
+  <div><button id="etapa-t" type="button" aria-haspopup="true" aria-expanded="false" title="Elegir etapa">Etapa 6 · Privada 2 (Bugambilia)</button><span id="corte">Disponibilidad</span></div>
+  <div id="etapa-menu" class="etapa-menu" role="menu" hidden></div>
+</header>
+
+<section class="reloj" aria-label="Sol y luna en Ciudad Central">
+  <div class="reloj-top"><span id="reloj-ico" aria-hidden="true">☀</span><b id="reloj-hora">--:--</b><button id="lapso" type="button" aria-pressed="false" aria-label="Pasar las horas">▶</button></div>
+  <input id="hora" type="range" min="0" max="23.99" step="0.01" aria-label="Hora del día en Ciudad Central">
+  <div class="momentos"><button type="button" data-momento="amanecer">Amanecer</button><button type="button" data-momento="mediodia">Mediodía</button><button type="button" data-momento="atardecer">Atardecer</button><button type="button" data-momento="noche">Noche</button></div>
+  <p id="sol-hoy"></p>
+  <p id="sol-nota"></p>
+</section>
+
+<div class="filtros" role="group" aria-label="Filtrar lotes">
+  <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+  <button type="button" data-filtro="for_sale" aria-pressed="false"><i class="d-disp"></i>Disponibles <b id="c-disp">0</b></button>
+  <button type="button" data-filtro="reserved" aria-pressed="false"><i class="d-apa"></i>Apartados <b id="c-apa">0</b></button>
+  <button type="button" data-filtro="sold" aria-pressed="false"><i class="d-ven"></i>Vendidos <b id="c-ven">0</b></button>
+</div>
+<div id="etiquetas" class="etiquetas" aria-label="Lotes disponibles"></div>
+
+<nav class="barra" aria-label="Controles de la vista">
+  <button type="button" id="b-vista">Vista aérea</button>
+  <button type="button" id="b-menos" aria-label="Alejar">−</button>
+  <button type="button" id="b-mas" aria-label="Acercar">+</button>
+  <button type="button" id="b-girar" aria-pressed="false">Girar</button>
+  <a id="b-mapa" href="../mapa/index.html" title="Mapa 3D de la región: distancias y tráfico">Qué hay cerca</a>
+  <a id="masterplan" href="ccm-3d.html">Masterplan</a>
+</nav>
+
+<aside id="ficha" class="ficha" hidden aria-live="polite"></aside>
+<button id="saltar" type="button" hidden>SALTAR</button>
+<div id="esri" class="esri" hidden><div id="esri-panel" class="cr-panel" role="region" aria-labelledby="esri-titulo"><div class="cr-cab"><strong id="esri-titulo">Créditos</strong><button class="cr-cerrar" type="button" onclick="const c=document.getElementById('esri-fuentes');c.click();c.focus()">Cerrar</button></div><b>Powered by Esri</b><span>Source: Esri, Vantor, GeoEye, Earthstar Geographics, CNES/Airbus DS, USDA, USGS, AeroGRID, IGN, and the GIS User Community</span><p class="cr-mas"><strong>Motor 3D:</strong> three.js (MIT).</p></div><button id="esri-fuentes" type="button" aria-expanded="false" aria-controls="esri-panel">Créditos</button></div>
+<p class="aviso-ccm">Visualización ilustrativa con el plano del CRM de Grupo ORVE. Amenidades del masterplan; las que no están construidas son proyecto.</p>
+
+<script src="js/vendor-3d.js"></script>
+<script src="js/assets-texturas.js"></script>
+<script src="js/assets-arboles.js"></script>
+<script src="js/assets-coches.js"></script>
+<script src="js/esri-llave.js?v=mx1djahv"></script>
+<script src="js/astro.js?v=mx1djahv"></script>
+<script src="datos/etapa-1.js?v=mx1djahv"></script>
+<script src="datos/etapa-2.js?v=mx1djahv"></script>
+<script src="datos/etapa-3.js?v=mx1djahv"></script>
+<script src="datos/etapa-4.js?v=mx1djahv"></script>
+<script src="datos/etapa-5.js?v=mx1djahv"></script>
+<script src="datos/etapa-6.js?v=mx1djahv"></script>
+<script src="datos/etapa-7.js?v=mx1djahv"></script>
+<script src="datos/etapa-8.js?v=mx1djahv"></script>
+<script src="datos/etapa-9.js?v=mx1djahv"></script>
+<script src="datos/etapa-10.js?v=mx1djahv"></script>
+<script src="datos/etapa-11.js?v=mx1djahv"></script>
+<script src="datos/etapa-12.js?v=mx1djahv"></script>
+<script src="datos/etapa-13.js?v=mx1djahv"></script>
+<script src="datos/etapa-14.js?v=mx1djahv"></script>
+<script src="datos/etapa-15.js?v=mx1djahv"></script>
+<script src="datos/etapa-16.js?v=mx1djahv"></script>
+<script src="datos/etapa-17.js?v=mx1djahv"></script>
+<script src="datos/etapa-18.js?v=mx1djahv"></script>
+<script src="datos/etapa-19.js?v=mx1djahv"></script>
+<script src="datos/etapa-20.js?v=mx1djahv"></script>
+<script src="datos/etapa-21.js?v=mx1djahv"></script>
+<script src="datos/etapa-22.js?v=mx1djahv"></script>
+<script src="datos/etapa-23.js?v=mx1djahv"></script>
+<script src="datos/etapa-24.js?v=mx1djahv"></script>
+<script src="datos/etapa-25.js?v=mx1djahv"></script>
+<script src="datos/etapa-26.js?v=mx1djahv"></script>
+<script src="datos/etapa-27.js?v=mx1djahv"></script>
+<script src="datos/desarrollo.js?v=mx1djahv"></script>
+<script src="datos/ccm-masterplan.js?v=mx1djahv"></script>
+<script src="datos/ccm-calles.js?v=mx1djahv"></script>
+<script src="datos/ccm-golf.js?v=mx1djahv"></script>
+<script src="datos/ccm-golf-ronda.js?v=mx1djahv"></script>
+<script src="datos/ccm-amenidades.js?v=mx1djahv"></script>
+<script src="datos/ccm-cotizador.js?v=mx1djahv"></script>
+<script src="datos/ccm-trafico.js?v=mx1djahv"></script>
+<script src="js/amenidades.js?v=mx1djahv"></script>
+<script src="js/ccm-club.js?v=mx1djahv"></script>
+<script src="js/ccm-etiquetas.js?v=mx1djahv"></script>
+<script src="js/ccm-golf3d.js?v=mx1djahv"></script>
+<script src="js/ccm-golfistas.js?v=mx1djahv"></script>
+<script src="js/ccm-amenidades.js?v=mx1djahv"></script>
+<script src="js/ccm-calles.js?v=mx1djahv"></script>
+<script src="js/ccm-claro.js?v=mx1djahv"></script>
+<script src="js/ccm-camellones.js?v=mx1djahv"></script>
+<script src="js/ccm-360.js?v=mx1djahv"></script>
+<script src="js/ccm-masterplan.js?v=mx1djahv"></script>
+<script src="datos/ccm-paruno.js?v=mx1djahv"></script>
+<script src="js/ccm-paruno.js?v=mx1djahv"></script>
+<script src="js/ccm-cotizador-motor.js?v=mx1djahv"></script>
+<script src="js/ccm-cotizador.js?v=mx1djahv"></script>
+<script src="js/ccm-trafico.js?v=mx1djahv"></script>
+<script src="js/ccm-sombras.js?v=mx1djahv"></script>
+<script src="js/etapa.js?v=mx1djahv"></script>
+</body>
+</html>

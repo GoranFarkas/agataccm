@@ -1,0 +1,42 @@
+CIUDAD CENTRAL MÉRIDA · MAPA EN 3D (REGIÓN Y DE CERCA)
+Hecho el 12 de noviembre de 2026 con la plantilla "Zona en 3D" v2 (cielo y música), marca FJ.
+
+CÓMO SE ABRE
+Doble clic en index.html. No necesita internet ni instalar nada.
+Para tu página web van tres archivos: index.html, js/app.js y js/data.js (ver la nota para el chat de publicaciones).
+
+QUÉ TRAE
+Dos niveles, con el botón "Región / De cerca" arriba a la derecha:
+• Región: de Mérida a la costa (33 km de radio). Carreteras y costa reales, 34 puntos con su distancia por carretera
+  y su tiempo aproximado, y las tres rutas a la playa en color (Chicxulub, Progreso y Telchac).
+• De cerca: 3.2 km alrededor del desarrollo, con techos reales, el contorno ilustrativo, los dos accesos,
+  Santa María Chi y las salidas hacia Sitpach / Periférico y hacia Conkal / la playa.
+Tocar "Ciudad Central" en la región te lleva a "De cerca". El botón Recorrido pasa por los dos niveles.
+Además: amanecer, atardecer, noche, "Ver el día" y música (se enciende con su botón).
+
+DE DÓNDE SALE CADA DATO
+• Precio: "Terreno de 133 m² · Precio de lista $678,300", de tu presentación del 12 de octubre de 2026.
+  Revísalo antes de publicar: el precio está sujeto a cambio.
+• Puntos de la presentación de ORVE: La Isla, Macroplaza, Faro del Mayab, UADY, Star Médica, La Ceiba,
+  Yucatán Country Club, Liverpool, Conkal, Universidad Marista, Escuela Modelo y las tres playas.
+  Cada uno está en su ubicación real (OpenStreetMap), no en la del dibujo de la lámina:
+  UADY es el Campus de Ingenierías, Escuela Modelo es la Universidad Modelo (carretera a Cholul)
+  y Liverpool es el de Galerías Mérida.
+• Puntos que agregué: Periférico, Libramiento de Conkal (176), Carretera Mérida–Progreso, Centro Histórico,
+  Paseo de Montejo, Plaza Altabrisa, The Harbor, City Center, Costco, Siglo XXI, Hospital de Alta Especialidad,
+  Anáhuac Mayab, Aeropuerto, Tren Maya (Teya), Dzibilchaltún, Cholul, Sitpach, Santa María Chi, Motul y Tixkokob.
+• Minutos y kilómetros: la presentación no trae minutos, así que son calculados (OSRM, por carretera y SIN tráfico).
+  Por eso salen con "≈". Si ORVE tiene tiempos oficiales, se cambian en un momento.
+• Las rutas salen por el Acceso Norte (por Santa María Chi), que es la calle que hoy está en el mapa público.
+  El Acceso Principal todavía no aparece en OpenStreetMap; cuando aparezca, los tiempos hacia Mérida bajan.
+• Contorno, accesos y lago: trazados a partir del masterplan de la presentación y acomodados sobre el satélite.
+  Son ilustrativos (pueden estar corridos unos 100 m). No se marcan lotes, etapas ni números.
+• En la región, los bloques de las zonas urbanas son ilustrativos (se dibujan según cuántos edificios hay),
+  no son edificios reales.
+
+LO QUE NO SE PUDO PROBAR
+Un teléfono real, cómo se ve ya publicado en tu sitio y cómo suena la música (el volumen lo decides tú).
+
+PARA USO DE ORVE
+Los datos del mapa son de uso libre con el crédito visible (© OpenStreetMap, Overture Maps).
+Si ORVE lo va a usar en su propia publicidad, que lo confirme su área legal.
